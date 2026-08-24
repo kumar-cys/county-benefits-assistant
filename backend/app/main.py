@@ -11,7 +11,7 @@ from app.config import get_settings
 from app.database import engine, async_session
 from app.models import Base
 from app.seed_data import seed_all
-
+from app.routes import ask, policy, feedback, conversations, admin
 
 logging.basicConfig(
     level=logging.INFO,
@@ -104,11 +104,11 @@ app.add_middleware(
 )
 
 # Include routers
-
-
-
-
-
+app.include_router(ask.router, tags=["Questions"])
+app.include_router(policy.router, tags=["Policy Management"])
+app.include_router(feedback.router, tags=["Feedback"])
+app.include_router(conversations.router, tags=["Conversations"])
+app.include_router(admin.router, tags=["Admin"])
 
 
 @app.get("/health")
